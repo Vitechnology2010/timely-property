@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Book an Inspection | Timely Home and Property</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+<style>
+:root{--navy:#0A2342;--blue:#1565C0;--blue-light:#E3F2FD;--orange:#FF6B00;--orange-light:#FFF3E0;--white:#FAFAFA;--surface:#F4F7FB;--text:#0D1B2A;--text-muted:#5A6A7A;--border:#D8E4F0;--success:#2E7D32;--card-shadow:0 4px 28px rgba(10,35,66,0.09)}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'DM Sans',sans-serif;background:var(--surface);color:var(--text)}
+::-webkit-scrollbar{width:5px}::-webkit-scrollbar-thumb{background:var(--orange);border-radius:3px}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:1000;height:68px;padding:0 5%;display:flex;align-items:center;justify-content:space-between;background:rgba(10,35,66,0.97);backdrop-filter:blur(12px);box-shadow:0 2px 20px rgba(0,0,0,.18)}
+.nav-logo{display:flex;align-items:center;gap:10px;font-family:'Syne',sans-serif;font-weight:800;font-size:1.1rem;color:#fff;text-decoration:none}
+.nav-logo-icon{width:34px;height:34px;background:var(--orange);border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:1rem}
+.nav-links{display:flex;align-items:center;gap:28px;list-style:none}
+.nav-links a{color:rgba(255,255,255,.7);text-decoration:none;font-size:.88rem;font-weight:500;transition:color .2s}
+.nav-links a:hover,.nav-links a.active{color:#fff}
+.nav-links a.active{color:var(--orange)}
+.nav-cta{background:var(--orange);color:#fff;font-family:'Syne',sans-serif;font-weight:700;font-size:.85rem;padding:9px 20px;border-radius:8px;text-decoration:none;transition:all .25s}
+.nav-cta:hover{transform:translateY(-2px)}
+
+/* PAGE HEADER */
+.page-header{background:linear-gradient(135deg,var(--navy),#0A3A70);padding:110px 5% 60px;position:relative;overflow:hidden}
+.page-header::before{content:'';position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.04) 1px,transparent 1px);background-size:50px 50px}
+.page-header::after{content:'';position:absolute;bottom:-100px;left:-80px;width:350px;height:350px;background:radial-gradient(circle,rgba(255,107,0,.1),transparent 70%);border-radius:50%}
+.header-inner{position:relative;z-index:1}
+.header-label{display:inline-flex;align-items:center;gap:8px;font-family:'DM Mono',monospace;font-size:.74rem;color:#FFB366;text-transform:uppercase;letter-spacing:2px;margin-bottom:14px}
+.header-label::before{content:'';width:24px;height:2px;background:#FFB366}
+.page-title{font-family:'Syne',sans-serif;font-size:clamp(1.8rem,4vw,2.8rem);font-weight:800;color:#fff;letter-spacing:-.6px;line-height:1.15;margin-bottom:10px}
+.page-title span{color:var(--orange)}
+.page-subtitle{color:rgba(255,255,255,.55);font-size:.95rem}
+
+/* STEPS INDICATOR */
+.booking-steps{display:flex;align-items:center;justify-content:center;gap:0;background:#fff;border-bottom:1px solid var(--border);padding:20px 5%;box-shadow:0 2px 10px rgba(0,0,0,.05)}
+.bstep{display:flex;align-items:center;gap:8px;font-family:'Syne',sans-serif;font-size:.8rem;font-weight:700;color:var(--text-muted);transition:all .3s}
+.bstep.active{color:var(--orange)}
+.bstep.done{color:var(--success)}
+.bstep-num{width:30px;height:30px;border-radius:50%;border:2px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:.78rem;transition:all .3s;background:#fff}
+.bstep.active .bstep-num{background:var(--orange);border-color:var(--orange);color:#fff;box-shadow:0 3px 12px rgba(255,107,0,.3)}
+.bstep.done .bstep-num{background:var(--success);border-color:var(--success);color:#fff}
+.bstep-arrow{margin:0 16px;color:var(--border);font-size:1rem}
+
+/* MAIN */
+.booking-main{max-width:1100px;margin:36px auto;padding:0 5% 80px;display:grid;grid-template-columns:1fr 360px;gap:28px;align-items:start}
+
+/* CALENDAR SECTION */
+.booking-panel{background:#fff;border-radius:22px;border:1px solid var(--border);box-shadow:var(--card-shadow);overflow:hidden}
+.panel-header{padding:24px 26px;border-bottom:1px solid var(--border);background:linear-gradient(135deg,var(--surface),#EDF2F8)}
+.panel-title{font-family:'Syne',sans-serif;font-size:1rem;font-weight:800;color:var(--navy);margin-bottom:4px}
+.panel-sub{font-size:.8rem;color:var(--text-muted)}
+.panel-body{padding:26px}
+
+/* Calendar */
+.calendar-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:20px}
+.cal-month{font-family:'Syne',sans-serif;font-size:1rem;font-weight:800;color:var(--navy)}
+.cal-nav{display:flex;gap:8px}
+.cal-nav-btn{width:34px;height:34px;border-radius:9px;border:1.5px solid var(--border);background:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:.9rem;color:var(--text-muted);transition:all .2s}
+.cal-nav-btn:hover{border-color:var(--blue);color:var(--blue);background:var(--blue-light)}
+.cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-bottom:8px}
+.cal-day-label{text-align:center;font-family:'Syne',sans-serif;font-size:.7rem;font-weight:700;color:var(--text-muted);text-transform:uppercase;padding:4px 0}
+.cal-day{text-align:center;padding:9px 4px;border-radius:9px;font-size:.88rem;cursor:pointer;transition:all .25s;font-weight:500;position:relative}
+.cal-day:hover:not(.disabled):not(.past){background:var(--blue-light);color:var(--blue)}
+.cal-day.today{font-weight:800;color:var(--navy)}
+.cal-day.today::after{content:'';position:absolute;bottom:3px;left:50%;transform:translateX(-50%);width:4px;height:4px;background:var(--orange);border-radius:50%}
+.cal-day.selected{background:var(--orange);color:#fff;font-weight:700;box-shadow:0 4px 14px rgba(255,107,0,.3)}
+.cal-day.available{color:var(--navy)}
+.cal-day.limited{color:var(--orange)}
+.cal-day.past,.cal-day.disabled{color:var(--border);cursor:not-allowed;pointer-events:none}
+.cal-day.empty{pointer-events:none}
+.avail-legend{display:flex;gap:16px;flex-wrap:wrap;padding:12px 0;border-top:1px solid var(--border)}
+.legend-item{display:flex;align-items:center;gap:6px;font-size:.72rem;color:var(--text-muted)}
+.legend-dot{width:8px;height:8px;border-radius:50%}
+
+/* Time slots */
+.time-section{margin-top:20px;padding-top:20px;border-top:1px solid var(--border)}
+.time-title{font-family:'Syne',sans-serif;font-weight:700;font-size:.88rem;color:var(--navy);margin-bottom:14px;display:flex;align-items:center;gap:8px}
+.time-label{display:inline-flex;align-items:center;gap:5px;background:var(--orange-light);color:var(--orange);font-size:.74rem;font-weight:600;padding:3px 10px;border-radius:100px;margin-left:4px}
+.time-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.time-slot{padding:11px 8px;text-align:center;border:1.5px solid var(--border);border-radius:10px;cursor:pointer;transition:all .25s;font-family:'Syne',sans-serif;font-size:.78rem;font-weight:700;color:var(--text-muted);background:#fff}
+.time-slot:hover:not(.booked){border-color:var(--blue);color:var(--blue);background:var(--blue-light)}
+.time-slot.selected{background:var(--navy);border-color:var(--navy);color:#fff;box-shadow:0 3px 12px rgba(10,35,66,.2)}
+.time-slot.booked{background:var(--surface);color:var(--border);cursor:not-allowed;text-decoration:line-through}
+.time-slot-status{font-size:.62rem;margin-top:2px;opacity:.7}
+
+/* Form section */
+.form-section{margin-top:24px;padding-top:20px;border-top:1px solid var(--border)}
+.form-section-title{font-family:'Syne',sans-serif;font-weight:700;font-size:.88rem;color:var(--navy);margin-bottom:16px;display:flex;align-items:center;gap:8px}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px}
+.form-row.full{grid-template-columns:1fr}
+.form-group{display:flex;flex-direction:column;gap:5px}
+.form-label{font-family:'Syne',sans-serif;font-size:.76rem;font-weight:700;color:var(--text-muted);text-transform:uppercase;letter-spacing:.5px}
+.form-input{border:1.5px solid var(--border);border-radius:10px;padding:11px 14px;font-family:'DM Sans',sans-serif;font-size:.88rem;color:var(--text);outline:none;transition:all .2s;background:var(--surface)}
+.form-input:focus{border-color:var(--blue);background:#fff;box-shadow:0 0 0 3px rgba(21,101,192,.08)}
+.form-input::placeholder{color:var(--text-muted)}
+textarea.form-input{resize:none;height:80px}
+select.form-input{cursor:pointer}
+.purpose-checks{display:flex;gap:10px;flex-wrap:wrap}
+.purpose-check{display:flex;align-items:center;gap:8px;padding:9px 14px;border:1.5px solid var(--border);border-radius:10px;cursor:pointer;transition:all .2s;font-size:.82rem;font-weight:500;background:#fff}
+.purpose-check.selected{border-color:var(--orange);background:var(--orange-light);color:var(--navy)}
+.purpose-check:hover:not(.selected){border-color:var(--blue);background:var(--blue-light)}
+
+/* RIGHT SIDEBAR */
+.booking-sidebar{}
+.summary-card{background:#fff;border-radius:18px;border:1px solid var(--border);box-shadow:var(--card-shadow);overflow:hidden;position:sticky;top:88px;margin-bottom:20px}
+.summary-header{background:linear-gradient(135deg,var(--navy),#0D3A6E);padding:20px;text-align:center}
+.summary-title{font-family:'Syne',sans-serif;font-weight:800;font-size:.95rem;color:#fff;margin-bottom:4px}
+.summary-sub{font-size:.76rem;color:rgba(255,255,255,.5)}
+.summary-body{padding:18px}
+.summary-row{display:flex;justify-content:space-between;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--border)}
+.summary-row:last-of-type{border-bottom:none}
+.s-key{font-size:.78rem;color:var(--text-muted);flex:1}
+.s-val{font-size:.82rem;font-weight:600;color:var(--text);text-align:right;flex:1}
+.s-val.highlight{color:var(--orange)}
+.summary-property{background:var(--surface);border-radius:12px;padding:14px;margin-bottom:14px;display:flex;gap:12px;align-items:center;border:1px solid var(--border)}
+.sp-img{width:50px;height:50px;border-radius:10px;background:linear-gradient(135deg,var(--navy),var(--blue));display:flex;align-items:center;justify-content:center;font-size:1.4rem;flex-shrink:0}
+.sp-title{font-family:'Syne',sans-serif;font-size:.82rem;font-weight:700;color:var(--navy)}
+.sp-loc{font-size:.73rem;color:var(--text-muted);margin-top:3px}
+.confirm-btn{width:100%;padding:15px;background:var(--orange);color:#fff;border:none;border-radius:12px;font-family:'Syne',sans-serif;font-weight:800;font-size:.95rem;cursor:pointer;transition:all .25s;box-shadow:0 5px 18px rgba(255,107,0,.35);margin-top:16px;display:flex;align-items:center;justify-content:center;gap:8px;position:relative;overflow:hidden}
+.confirm-btn::before{content:'';position:absolute;inset:0;background:linear-gradient(90deg,transparent,rgba(255,255,255,.12),transparent);transform:translateX(-100%);transition:transform .5s}
+.confirm-btn:hover{background:#e05e00;transform:translateY(-2px);box-shadow:0 10px 28px rgba(255,107,0,.4)}
+.confirm-btn:hover::before{transform:translateX(100%)}
+.confirm-btn:disabled{background:#ccc;cursor:not-allowed;box-shadow:none;transform:none}
+
+/* Trust badges */
+.trust-cards{display:flex;flex-direction:column;gap:10px}
+.trust-card{background:#fff;border-radius:12px;border:1px solid var(--border);padding:14px;display:flex;gap:12px;align-items:flex-start}
+.trust-icon{font-size:1.3rem;flex-shrink:0}
+.trust-title{font-family:'Syne',sans-serif;font-size:.8rem;font-weight:700;color:var(--navy)}
+.trust-desc{font-size:.74rem;color:var(--text-muted);margin-top:2px;line-height:1.5}
+
+/* CONFIRMATION PAGE */
+.confirmation-page{display:none;max-width:720px;margin:60px auto;padding:0 5% 80px;text-align:center}
+.confirm-icon{font-size:5rem;margin-bottom:20px;animation:confPop .7s cubic-bezier(.34,1.56,.64,1)}
+@keyframes confPop{from{transform:scale(0) rotate(-20deg);opacity:0}to{transform:scale(1) rotate(0);opacity:1}}
+.confirm-title{font-family:'Syne',sans-serif;font-size:2rem;font-weight:800;color:var(--navy);letter-spacing:-.5px;margin-bottom:10px}
+.confirm-sub{color:var(--text-muted);font-size:.95rem;line-height:1.7;margin-bottom:32px}
+.confirm-card{background:#fff;border-radius:20px;border:1px solid var(--border);box-shadow:var(--card-shadow);padding:28px;margin-bottom:28px;text-align:left}
+.confirm-card-title{font-family:'Syne',sans-serif;font-weight:800;font-size:.95rem;color:var(--navy);margin-bottom:18px;display:flex;align-items:center;gap:8px}
+.confirm-row{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--border);align-items:center}
+.confirm-row:last-child{border-bottom:none}
+.cr-key{font-size:.82rem;color:var(--text-muted)}
+.cr-val{font-size:.88rem;font-weight:600;color:var(--text)}
+.ref-badge{display:inline-flex;flex-direction:column;align-items:center;background:linear-gradient(135deg,var(--navy),var(--blue));border-radius:16px;padding:20px 32px;margin-bottom:24px;color:#fff}
+.ref-badge-label{font-size:.72rem;color:rgba(255,255,255,.55);text-transform:uppercase;letter-spacing:2px;margin-bottom:6px;font-family:'DM Mono',monospace}
+.ref-badge-code{font-family:'DM Mono',monospace;font-size:1.4rem;font-weight:500;letter-spacing:3px}
+.confirm-channels{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin-bottom:28px}
+.channel-card{background:#fff;border-radius:14px;border:1px solid var(--border);padding:16px;text-align:center;box-shadow:var(--card-shadow)}
+.channel-icon{font-size:1.8rem;margin-bottom:8px}
+.channel-name{font-family:'Syne',sans-serif;font-size:.78rem;font-weight:700;color:var(--navy)}
+.channel-status{font-size:.68rem;color:var(--success);margin-top:3px}
+.confirm-actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.btn-home{background:var(--navy);color:#fff;font-family:'Syne',sans-serif;font-weight:700;font-size:.9rem;padding:13px 28px;border-radius:11px;text-decoration:none;transition:all .25s}
+.btn-home:hover{background:#0D3A6E;transform:translateY(-1px)}
+.btn-browse{background:var(--orange-light);color:var(--orange);font-family:'Syne',sans-serif;font-weight:700;font-size:.9rem;padding:13px 28px;border-radius:11px;text-decoration:none;border:1.5px solid rgba(255,107,0,.3);transition:all .25s}
+.btn-browse:hover{background:var(--orange);color:#fff}
+.btn-cal{background:var(--blue-light);color:var(--blue);font-family:'Syne',sans-serif;font-weight:700;font-size:.9rem;padding:13px 22px;border-radius:11px;text-decoration:none;border:1.5px solid rgba(21,101,192,.2);transition:all .25s}
+.btn-cal:hover{background:var(--blue);color:#fff}
+
+/* Floating */
+.whatsapp-float{position:fixed;bottom:28px;left:28px;z-index:999;width:52px;height:52px;background:#25D366;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.4rem;box-shadow:0 6px 22px rgba(37,211,102,.4);text-decoration:none;animation:waBounce 3s ease-in-out infinite}
+@keyframes waBounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+
+/* Responsive */
+@media(max-width:900px){
+  .booking-main{grid-template-columns:1fr}
+  .booking-sidebar{order:-1}
+  .summary-card{position:static}
+  .nav-links{display:none}
+  .confirm-channels{grid-template-columns:1fr 1fr}
+  .time-grid{grid-template-columns:repeat(4,1fr)}
+}
+@media(max-width:500px){
+  .form-row{grid-template-columns:1fr}
+  .time-grid{grid-template-columns:repeat(3,1fr)}
+  .confirm-channels{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="timely-home.html" class="nav-logo">
+    <div class="nav-logo-icon" style="background:transparent;padding:2px">
+  <img src="images/logo/timely-logo.png" alt="Timely Home" 
+       style="width:100%;height:100%;object-fit:contain;border-radius:8px"/>
+</div>
+    <div><div style="font-size:.95rem;line-height:1">Timely Home</div><div style="font-size:.56rem;color:rgba(255,255,255,.4);letter-spacing:2px;text-transform:uppercase">&amp; Property</div></div>
+  </a>
+  <ul class="nav-links">
+    <li><a href="timely-home.html">Home</a></li>
+    <li><a href="listings.html">Properties</a></li>
+    <li><a href="list-property.html">List Property</a></li>
+    <li><a href="appointment.html" class="active">Appointments</a></li>
+  </ul>
+  <a href="list-property.html" class="nav-cta">+ List Property</a>
+</nav>
+
+<!-- PAGE HEADER -->
+<div class="page-header" id="pageHeader">
+  <div class="header-inner">
+    <div class="header-label">Property Inspections</div>
+    <h1 class="page-title">Book Your <span>Inspection</span></h1>
+    <p class="page-subtitle">Pick a date and time that works for you. Get confirmed in 30 minutes.</p>
+  </div>
+</div>
+
+<!-- BOOKING STEPS -->
+<div class="booking-steps" id="bookingSteps">
+  <div class="bstep active" id="bs1"><div class="bstep-num">1</div>Select Date</div>
+  <div class="bstep-arrow">→</div>
+  <div class="bstep" id="bs2"><div class="bstep-num">2</div>Choose Time</div>
+  <div class="bstep-arrow">→</div>
+  <div class="bstep" id="bs3"><div class="bstep-num">3</div>Your Details</div>
+  <div class="bstep-arrow">→</div>
+  <div class="bstep" id="bs4"><div class="bstep-num">4</div>Confirm</div>
+</div>
+
+<!-- BOOKING FORM -->
+<div class="booking-main" id="bookingMain">
+
+  <!-- LEFT: Calendar + Form -->
+  <div class="booking-panel">
+    <div class="panel-header">
+      <div class="panel-title">📅 Select Your Preferred Date & Time</div>
+      <div class="panel-sub">Available Monday – Saturday · 9:00 AM – 5:00 PM · Port Harcourt</div>
+    </div>
+    <div class="panel-body">
+
+      <!-- Calendar -->
+      <div class="calendar-header">
+        <div class="cal-month" id="calMonth">April 2025</div>
+        <div class="cal-nav">
+          <button class="cal-nav-btn" onclick="changeMonth(-1)">‹</button>
+          <button class="cal-nav-btn" onclick="changeMonth(1)">›</button>
+        </div>
+      </div>
+      <div class="cal-grid" id="calDayLabels">
+        <div class="cal-day-label">Sun</div>
+        <div class="cal-day-label">Mon</div>
+        <div class="cal-day-label">Tue</div>
+        <div class="cal-day-label">Wed</div>
+        <div class="cal-day-label">Thu</div>
+        <div class="cal-day-label">Fri</div>
+        <div class="cal-day-label">Sat</div>
+      </div>
+      <div class="cal-grid" id="calDays"></div>
+      <div class="avail-legend">
+        <div class="legend-item"><div class="legend-dot" style="background:var(--orange)"></div>Today</div>
+        <div class="legend-item"><div class="legend-dot" style="background:var(--navy)"></div>Selected</div>
+        <div class="legend-item"><div class="legend-dot" style="background:var(--border)"></div>Unavailable</div>
+      </div>
+
+      <!-- Time slots -->
+      <div class="time-section">
+        <div class="time-title">
+          ⏰ Available Time Slots
+          <span class="time-label" id="timeLabel">Select a date first</span>
+        </div>
+        <div class="time-grid" id="timeGrid">
+          <div class="time-slot booked">9:00 AM<div class="time-slot-status">Booked</div></div>
+          <div class="time-slot" onclick="selectTime(this,'9:30 AM')">9:30 AM<div class="time-slot-status">Available</div></div>
+          <div class="time-slot" onclick="selectTime(this,'10:00 AM')">10:00 AM<div class="time-slot-status">Available</div></div>
+          <div class="time-slot" onclick="selectTime(this,'10:30 AM')">10:30 AM<div class="time-slot-status">Available</div></div>
+          <div class="time-slot booked">11:00 AM<div class="time-slot-status">Booked</div></div>
+          <div class="time-slot" onclick="selectTime(this,'11:30 AM')">11:30 AM<div class="time-slot-status">Available</div></div>
+          <div class="time-slot" onclick="selectTime(this,'12:00 PM')">12:00 PM<div class="time-slot-status">Available</div></div>
+          <div class="time-slot booked">12:30 PM<div class="time-slot-status">Booked</div></div>
+          <div class="time-slot" onclick="selectTime(this,'1:00 PM')">1:00 PM<div class="time-slot-status">Available</div></div>
+          <div class="time-slot" onclick="selectTime(this,'2:00 PM')">2:00 PM<div class="time-slot-status">Available</div></div>
+          <div class="time-slot" onclick="selectTime(this,'3:00 PM')">3:00 PM<div class="time-slot-status">Available</div></div>
+          <div class="time-slot" onclick="selectTime(this,'4:00 PM')">4:00 PM<div class="time-slot-status">Available</div></div>
+        </div>
+      </div>
+
+      <!-- Details Form -->
+      <div class="form-section">
+        <div class="form-section-title">👤 Your Contact Details</div>
+        <div class="form-row">
+          <div class="form-group"><label class="form-label">Full Name *</label><input type="text" class="form-input" placeholder="Your full name" id="fName"/></div>
+          <div class="form-group"><label class="form-label">Phone Number *</label><input type="tel" class="form-input" placeholder="+234 803 000 0000" id="fPhone"/></div>
+        </div>
+        <div class="form-row">
+          <div class="form-group"><label class="form-label">Email Address *</label><input type="email" class="form-input" placeholder="your@email.com" id="fEmail"/></div>
+          <div class="form-group"><label class="form-label">Property of Interest</label>
+            <select class="form-input" id="fProperty">
+              <option value="">Search or select a property</option>
+              <option>Luxury 5-Bed Duplex — GRA Phase 3</option>
+              <option>3-Bed Serviced Apartment — Woji</option>
+              <option>Plot of Land — Rukpokwu</option>
+              <option>Executive 4-Bed House — D-Line</option>
+              <option>Other (I'll specify below)</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-section-title" style="margin-top:20px">🎯 Purpose of Visit</div>
+        <div class="purpose-checks">
+          <div class="purpose-check selected" onclick="togglePurpose(this)">🔍 Property Inspection</div>
+          <div class="purpose-check" onclick="togglePurpose(this)">💰 Valuation Request</div>
+          <div class="purpose-check" onclick="togglePurpose(this)">🤝 Investment Consultation</div>
+          <div class="purpose-check" onclick="togglePurpose(this)">📋 Documentation Help</div>
+        </div>
+        <div class="form-row full" style="margin-top:16px">
+          <div class="form-group">
+            <label class="form-label">Additional Notes (Optional)</label>
+            <textarea class="form-input" placeholder="Any specific questions or requests for the agent? e.g. 'I want to see the roof and drainage', 'Bring survey plan'…" id="fNotes"></textarea>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- RIGHT: Summary + Trust -->
+  <div class="booking-sidebar">
+    <div class="summary-card">
+      <div class="summary-header">
+        <div class="summary-title">📋 Booking Summary</div>
+        <div class="summary-sub">Confirm your inspection details</div>
+      </div>
+      <div class="summary-body">
+        <div class="summary-property">
+          <div class="sp-img">🏡</div>
+          <div>
+            <div class="sp-title" id="summProperty">No property selected yet</div>
+            <div class="sp-loc">📍 Port Harcourt</div>
+          </div>
+        </div>
+        <div class="summary-row"><span class="s-key">📅 Date</span><span class="s-val highlight" id="summDate">Not selected</span></div>
+        <div class="summary-row"><span class="s-key">⏰ Time</span><span class="s-val highlight" id="summTime">Not selected</span></div>
+        <div class="summary-row"><span class="s-key">🎯 Purpose</span><span class="s-val" id="summPurpose">Property Inspection</span></div>
+        <div class="summary-row"><span class="s-key">👨‍💼 Agent</span><span class="s-val">Emeka Okafor</span></div>
+        <div class="summary-row"><span class="s-key">📍 Location</span><span class="s-val">GRA Phase 3, PH</span></div>
+        <div class="summary-row"><span class="s-key">💰 Inspection Fee</span><span class="s-val" style="color:var(--success)">FREE</span></div>
+        <button class="confirm-btn" id="confirmBtn" onclick="confirmBooking()" disabled>
+          📅 Confirm Booking
+        </button>
+        <div style="text-align:center;font-size:.73rem;color:var(--text-muted);margin-top:10px">You'll get SMS + WhatsApp confirmation within 30 min</div>
+      </div>
+    </div>
+
+    <div class="trust-cards">
+      <div class="trust-card">
+        <div class="trust-icon">⚡</div>
+        <div><div class="trust-title">Confirmed in 30 Minutes</div><div class="trust-desc">Our team personally confirms every booking by call, SMS, and WhatsApp.</div></div>
+      </div>
+      <div class="trust-card">
+        <div class="trust-icon">🆓</div>
+        <div><div class="trust-title">Inspection is Always Free</div><div class="trust-desc">No hidden charges. View any property on our platform completely free.</div></div>
+      </div>
+      <div class="trust-card">
+        <div class="trust-icon">🔒</div>
+        <div><div class="trust-title">Safe & Verified Properties</div><div class="trust-desc">Every inspected property is physically verified by our agents beforehand.</div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- CONFIRMATION PAGE (hidden initially) -->
+<div class="confirmation-page" id="confirmPage">
+  <div class="confirm-icon">🎉</div>
+  <h2 class="confirm-title">Inspection Booked!</h2>
+  <p class="confirm-sub">Your property inspection has been successfully scheduled. Our agent will contact you within 30 minutes to confirm. See you at the property!</p>
+  <div class="ref-badge">
+    <div class="ref-badge-label">Booking Reference</div>
+    <div class="ref-badge-code">THP-BKG-2025-4921</div>
+  </div>
+  <div class="confirm-channels">
+    <div class="channel-card"><div class="channel-icon">📱</div><div class="channel-name">SMS Sent</div><div class="channel-status">✓ Delivered</div></div>
+    <div class="channel-card"><div class="channel-icon">💬</div><div class="channel-name">WhatsApp</div><div class="channel-status">✓ Sent</div></div>
+    <div class="channel-card"><div class="channel-icon">📧</div><div class="channel-name">Email</div><div class="channel-status">✓ Sent</div></div>
+  </div>
+  <div class="confirm-card">
+    <div class="confirm-card-title">📋 Booking Details</div>
+    <div class="confirm-row"><span class="cr-key">Property</span><span class="cr-val" id="cfProperty">—</span></div>
+    <div class="confirm-row"><span class="cr-key">Date & Time</span><span class="cr-val" id="cfDateTime">—</span></div>
+    <div class="confirm-row"><span class="cr-key">Purpose</span><span class="cr-val" id="cfPurpose">Property Inspection</span></div>
+    <div class="confirm-row"><span class="cr-key">Agent</span><span class="cr-val">Emeka Okafor · +234 803 000 0000</span></div>
+    <div class="confirm-row"><span class="cr-key">Location</span><span class="cr-val">GRA Phase 3, Port Harcourt</span></div>
+    <div class="confirm-row"><span class="cr-key">Inspection Fee</span><span class="cr-val" style="color:var(--success)">FREE</span></div>
+  </div>
+  <div class="confirm-actions">
+    <a href="timely-home.html" class="btn-home">← Back to Home</a>
+    <a href="listings.html" class="btn-browse">Browse More Properties</a>
+    <a href="#" class="btn-cal" onclick="addToCalendar()">📅 Add to Calendar</a>
+  </div>
+</div>
+
+<a href="https://wa.me/2348030000000" class="whatsapp-float" target="_blank">💬</a>
+
+<script>
+// Calendar
+let currentDate=new Date();
+let selectedDate=null;
+let selectedTime=null;
+
+const months=['January','February','March','April','May','June','July','August','September','October','November','December'];
+function renderCalendar(){
+  const y=currentDate.getFullYear(),m=currentDate.getMonth();
+  document.getElementById('calMonth').textContent=months[m]+' '+y;
+  const firstDay=new Date(y,m,1).getDay();
+  const daysInMonth=new Date(y,m+1,0).getDate();
+  const today=new Date();
+  const grid=document.getElementById('calDays');
+  grid.innerHTML='';
+  for(let i=0;i<firstDay;i++){const d=document.createElement('div');d.className='cal-day empty';grid.appendChild(d)}
+  for(let d=1;d<=daysInMonth;d++){
+    const dayEl=document.createElement('div');
+    dayEl.className='cal-day';
+    dayEl.textContent=d;
+    const thisDate=new Date(y,m,d);
+    const isToday=thisDate.toDateString()===today.toDateString();
+    const isPast=thisDate<new Date(today.getFullYear(),today.getMonth(),today.getDate());
+    const isSunday=thisDate.getDay()===0;
+    if(isToday)dayEl.classList.add('today');
+    if(isPast||isSunday){dayEl.classList.add('past')}
+    else{
+      dayEl.classList.add('available');
+      dayEl.addEventListener('click',function(){
+        document.querySelectorAll('.cal-day').forEach(x=>x.classList.remove('selected'));
+        this.classList.add('selected');
+        selectedDate=`${months[m]} ${d}, ${y}`;
+        document.getElementById('summDate').textContent=selectedDate;
+        document.getElementById('timeLabel').textContent=selectedDate;
+        activateStep(2);
+        updateConfirmBtn();
+      });
+    }
+    if(selectedDate){const selD=new Date(selectedDate);if(thisDate.toDateString()===selD.toDateString())dayEl.classList.add('selected')}
+    grid.appendChild(dayEl);
+  }
+}
+function changeMonth(dir){currentDate.setMonth(currentDate.getMonth()+dir);renderCalendar()}
+
+function selectTime(el,time){
+  document.querySelectorAll('.time-slot:not(.booked)').forEach(s=>s.classList.remove('selected'));
+  el.classList.add('selected');
+  selectedTime=time;
+  document.getElementById('summTime').textContent=time;
+  activateStep(3);
+  updateConfirmBtn();
+}
+
+function activateStep(n){
+  for(let i=1;i<=4;i++){
+    const s=document.getElementById('bs'+i);
+    s.classList.remove('active','done');
+    if(i<n)s.classList.add('done');
+    else if(i===n)s.classList.add('active');
+  }
+}
+
+function updateConfirmBtn(){
+  const btn=document.getElementById('confirmBtn');
+  const hasDate=selectedDate!==null;
+  const hasTime=selectedTime!==null;
+  btn.disabled=!(hasDate&&hasTime);
+  if(hasDate&&hasTime){activateStep(4)}
+}
+
+function togglePurpose(el){
+  document.querySelectorAll('.purpose-check').forEach(p=>p.classList.remove('selected'));
+  el.classList.add('selected');
+  document.getElementById('summPurpose').textContent=el.textContent.replace(/[🔍💰🤝📋]/,'').trim();
+}
+
+// Update summary from property select
+document.getElementById('fProperty').addEventListener('change',function(){
+  document.getElementById('summProperty').textContent=this.value||'No property selected';
+});
+
+function confirmBooking(){
+  const btn=document.getElementById('confirmBtn');
+  btn.textContent='Confirming…';
+  btn.disabled=true;
+  btn.style.opacity='.7';
+  const prop=document.getElementById('fProperty').value||'Property in Port Harcourt';
+  document.getElementById('cfProperty').textContent=prop;
+  document.getElementById('cfDateTime').textContent=(selectedDate||'—')+' at '+(selectedTime||'—');
+  document.getElementById('cfPurpose').textContent=document.getElementById('summPurpose').textContent;
+  setTimeout(()=>{
+    document.getElementById('bookingMain').style.display='none';
+    document.getElementById('pageHeader').style.display='none';
+    document.getElementById('bookingSteps').style.display='none';
+    document.getElementById('confirmPage').style.display='block';
+    window.scrollTo({top:0,behavior:'smooth'});
+  },1600);
+}
+
+function addToCalendar(){alert('Google Calendar integration coming soon! Your booking ref: THP-BKG-2025-4921')}
+
+renderCalendar();
+</script>
+</body>
+</html>

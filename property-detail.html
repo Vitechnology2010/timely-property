@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Luxury 5-Bedroom Duplex — GRA Phase 3 | Timely Home</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+<style>
+:root{--navy:#0A2342;--blue:#1565C0;--blue-light:#E3F2FD;--orange:#FF6B00;--orange-light:#FFF3E0;--white:#FAFAFA;--surface:#F4F7FB;--text:#0D1B2A;--text-muted:#5A6A7A;--border:#D8E4F0;--card-shadow:0 4px 28px rgba(10,35,66,0.09)}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'DM Sans',sans-serif;background:var(--white);color:var(--text)}
+::-webkit-scrollbar{width:5px}::-webkit-scrollbar-thumb{background:var(--orange);border-radius:3px}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:1000;height:68px;padding:0 5%;display:flex;align-items:center;justify-content:space-between;background:rgba(10,35,66,0.97);backdrop-filter:blur(12px);box-shadow:0 2px 20px rgba(0,0,0,0.18)}
+.nav-logo{display:flex;align-items:center;gap:10px;font-family:'Syne',sans-serif;font-weight:800;font-size:1.1rem;color:#fff;text-decoration:none}
+.nav-logo-icon{width:34px;height:34px;background:var(--orange);border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:1rem}
+.nav-links{display:flex;align-items:center;gap:28px;list-style:none}
+.nav-links a{color:rgba(255,255,255,0.7);text-decoration:none;font-size:0.88rem;font-weight:500;transition:color .2s}
+.nav-links a:hover{color:#fff}
+.nav-cta{background:var(--orange);color:#fff;font-family:'Syne',sans-serif;font-weight:700;font-size:0.85rem;padding:9px 20px;border-radius:8px;text-decoration:none;transition:all .25s}
+.nav-cta:hover{transform:translateY(-2px)}
+
+/* GALLERY */
+.gallery-section{margin-top:68px;position:relative}
+.gallery-main{width:100%;height:520px;background:linear-gradient(135deg,#0A2342 0%,#1565C0 100%);display:flex;align-items:center;justify-content:center;font-size:7rem;position:relative;overflow:hidden;cursor:pointer}
+.gallery-main::before{content:'';position:absolute;inset:0;background:linear-gradient(to bottom,transparent 50%,rgba(10,35,66,0.7))}
+.gallery-overlay-btns{position:absolute;bottom:20px;right:20px;display:flex;gap:10px;z-index:2}
+.gallery-btn{background:rgba(255,255,255,0.92);border:none;border-radius:10px;padding:10px 18px;font-family:'Syne',sans-serif;font-weight:700;font-size:0.82rem;cursor:pointer;display:flex;align-items:center;gap:7px;transition:all .2s;color:var(--navy)}
+.gallery-btn:hover{background:#fff;transform:translateY(-2px)}
+.gallery-thumbs{display:flex;gap:10px;padding:12px 5%;background:#fff;border-bottom:1px solid var(--border);overflow-x:auto}
+.thumb{width:100px;height:68px;border-radius:10px;background:linear-gradient(135deg,#1565C0,#0A2342);flex-shrink:0;cursor:pointer;border:2.5px solid transparent;transition:all .2s;display:flex;align-items:center;justify-content:center;font-size:1.8rem;opacity:0.7}
+.thumb.active,.thumb:hover{border-color:var(--orange);opacity:1}
+.gallery-badge-sale{position:absolute;top:24px;left:5%;background:var(--orange);color:#fff;font-family:'Syne',sans-serif;font-size:0.75rem;font-weight:700;padding:6px 16px;border-radius:100px;letter-spacing:.5px;z-index:2}
+
+/* CONTENT */
+.detail-layout{display:grid;grid-template-columns:1fr 380px;gap:32px;padding:36px 5% 80px;max-width:1320px;margin:0 auto}
+
+/* LEFT */
+.detail-left{}
+.prop-headline{margin-bottom:24px}
+.prop-breadcrumb{display:flex;align-items:center;gap:6px;margin-bottom:14px}
+.prop-breadcrumb a,.prop-breadcrumb span{font-size:0.78rem;color:var(--text-muted);text-decoration:none;transition:color .2s}
+.prop-breadcrumb a:hover{color:var(--blue)}
+.prop-breadcrumb .sep{color:var(--border)}
+.prop-title{font-family:'Syne',sans-serif;font-size:clamp(1.5rem,3vw,2.1rem);font-weight:800;color:var(--navy);letter-spacing:-.5px;line-height:1.2;margin-bottom:10px}
+.prop-meta-row{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.prop-location-full{display:flex;align-items:center;gap:6px;font-size:0.9rem;color:var(--text-muted)}
+.prop-location-full svg{color:var(--orange)}
+.verified-badge{display:flex;align-items:center;gap:5px;background:#E8F5E9;color:#2E7D32;font-size:0.76rem;font-weight:600;padding:5px 12px;border-radius:100px;font-family:'Syne',sans-serif}
+.prop-id{font-family:'DM Mono',monospace;font-size:0.74rem;color:var(--text-muted);background:var(--surface);padding:4px 10px;border-radius:6px}
+
+/* Key details strip */
+.key-details{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:24px 0;background:var(--surface);border-radius:16px;padding:20px}
+.kd-item{text-align:center}
+.kd-icon{font-size:1.5rem;margin-bottom:6px}
+.kd-val{font-family:'Syne',sans-serif;font-size:1rem;font-weight:700;color:var(--navy)}
+.kd-label{font-size:0.72rem;color:var(--text-muted);margin-top:2px}
+
+/* Tabs */
+.detail-tabs{display:flex;border-bottom:2px solid var(--border);margin-bottom:28px;gap:4px}
+.dtab{padding:12px 20px;font-family:'Syne',sans-serif;font-weight:700;font-size:0.85rem;color:var(--text-muted);cursor:pointer;border:none;background:none;border-bottom:2px solid transparent;margin-bottom:-2px;transition:all .2s}
+.dtab.active{color:var(--orange);border-bottom-color:var(--orange)}
+.dtab:hover:not(.active){color:var(--navy)}
+.tab-content{display:none}
+.tab-content.active{display:block;animation:fadeIn .3s ease}
+@keyframes fadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+
+/* Description */
+.description{font-size:0.93rem;color:var(--text-muted);line-height:1.8;margin-bottom:20px}
+.description strong{color:var(--text)}
+.read-more-btn{color:var(--blue);font-weight:600;font-size:0.85rem;cursor:pointer;border:none;background:none;padding:0;transition:color .2s}
+.read-more-btn:hover{color:var(--orange)}
+
+/* Amenities */
+.amenities-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:8px}
+.amenity-item{display:flex;align-items:center;gap:8px;background:var(--surface);border-radius:10px;padding:10px 14px;font-size:0.84rem;color:var(--text);transition:all .2s;border:1px solid var(--border)}
+.amenity-item:hover{border-color:var(--blue);background:var(--blue-light);color:var(--blue)}
+.amenity-icon{font-size:1.1rem}
+
+/* Neighbourhood */
+.neighbourhood-map{width:100%;height:280px;background:linear-gradient(135deg,#1A3A6B,#0A2342);border-radius:16px;display:flex;align-items:center;justify-content:center;font-size:4rem;position:relative;overflow:hidden;margin-bottom:20px}
+.neighbourhood-map::before{content:'';position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,0.03) 1px,transparent 1px);background-size:20px 20px}
+.nb-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.nb-item{background:var(--surface);border-radius:12px;padding:14px;border:1px solid var(--border);transition:all .2s;cursor:pointer}
+.nb-item:hover{border-color:var(--blue);transform:translateY(-2px)}
+.nb-name{font-family:'Syne',sans-serif;font-size:0.82rem;font-weight:700;color:var(--navy);margin-bottom:3px}
+.nb-dist{font-size:0.74rem;color:var(--text-muted)}
+
+/* Similar properties */
+.similar-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.sim-card{background:#fff;border-radius:14px;overflow:hidden;border:1px solid var(--border);cursor:pointer;transition:all .3s}
+.sim-card:hover{transform:translateY(-4px);box-shadow:var(--card-shadow)}
+.sim-img{height:140px;background:linear-gradient(135deg,var(--navy),var(--blue));display:flex;align-items:center;justify-content:center;font-size:2.5rem}
+.sim-body{padding:12px}
+.sim-price{font-family:'Syne',sans-serif;font-size:0.95rem;font-weight:800;color:var(--navy)}
+.sim-title{font-size:0.78rem;color:var(--text-muted);margin-top:3px;line-height:1.4}
+
+/* RIGHT — Sticky Agent Card */
+.detail-right{}
+.agent-card{background:#fff;border-radius:20px;border:1px solid var(--border);box-shadow:var(--card-shadow);overflow:hidden;position:sticky;top:88px}
+.agent-card-header{background:linear-gradient(135deg,var(--navy),#0D3A6E);padding:22px;text-align:center;position:relative}
+.price-display{font-family:'Syne',sans-serif;font-size:1.8rem;font-weight:800;color:#fff;line-height:1}
+.price-display span{font-size:0.75rem;color:rgba(255,255,255,0.55);font-weight:400;display:block;margin-top:4px}
+.price-neg{display:inline-flex;align-items:center;gap:5px;background:rgba(255,107,0,0.2);border:1px solid rgba(255,107,0,0.3);color:#FFB366;font-size:0.72rem;font-weight:600;padding:4px 12px;border-radius:100px;margin-top:10px;font-family:'DM Mono',monospace}
+.agent-card-body{padding:20px}
+.agent-info{display:flex;align-items:center;gap:12px;margin-bottom:20px;padding:14px;background:var(--surface);border-radius:12px;border:1px solid var(--border)}
+.agent-avatar{width:48px;height:48px;border-radius:50%;background:linear-gradient(135deg,var(--blue),var(--navy));display:flex;align-items:center;justify-content:center;font-size:1.2rem;flex-shrink:0}
+.agent-name{font-family:'Syne',sans-serif;font-weight:700;font-size:0.9rem;color:var(--text)}
+.agent-role{font-size:0.74rem;color:var(--text-muted);margin-top:2px}
+.agent-rating{font-size:0.74rem;color:var(--orange);margin-top:3px;letter-spacing:1px}
+.action-btns{display:flex;flex-direction:column;gap:10px;margin-bottom:20px}
+.btn-primary{width:100%;padding:14px;background:var(--orange);color:#fff;border:none;border-radius:12px;font-family:'Syne',sans-serif;font-weight:700;font-size:0.92rem;cursor:pointer;transition:all .25s;display:flex;align-items:center;justify-content:center;gap:8px;box-shadow:0 4px 16px rgba(255,107,0,.3);position:relative;overflow:hidden}
+.btn-primary::before{content:'';position:absolute;inset:0;background:linear-gradient(90deg,transparent,rgba(255,255,255,0.12),transparent);transform:translateX(-100%);transition:transform .5s}
+.btn-primary:hover{background:#e05e00;transform:translateY(-2px);box-shadow:0 8px 22px rgba(255,107,0,.4)}
+.btn-primary:hover::before{transform:translateX(100%)}
+.btn-secondary{width:100%;padding:13px;background:var(--blue-light);color:var(--blue);border:none;border-radius:12px;font-family:'Syne',sans-serif;font-weight:700;font-size:0.9rem;cursor:pointer;transition:all .25s;display:flex;align-items:center;justify-content:center;gap:8px}
+.btn-secondary:hover{background:#BBDEFB;transform:translateY(-2px)}
+.btn-whatsapp{width:100%;padding:13px;background:#25D366;color:#fff;border:none;border-radius:12px;font-family:'Syne',sans-serif;font-weight:700;font-size:0.9rem;cursor:pointer;transition:all .25s;display:flex;align-items:center;justify-content:center;gap:8px}
+.btn-whatsapp:hover{background:#20B858;transform:translateY(-2px)}
+.quick-stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding-top:16px;border-top:1px solid var(--border)}
+.qs-item{text-align:center;padding:10px;background:var(--surface);border-radius:10px}
+.qs-val{font-family:'Syne',sans-serif;font-size:1.1rem;font-weight:800;color:var(--navy)}
+.qs-label{font-size:0.68rem;color:var(--text-muted);margin-top:2px}
+/* Enquiry form */
+.enquiry-form{margin-top:20px;padding-top:16px;border-top:1px solid var(--border)}
+.form-title{font-family:'Syne',sans-serif;font-weight:700;font-size:0.88rem;color:var(--text);margin-bottom:12px}
+.form-input{width:100%;border:1.5px solid var(--border);border-radius:10px;padding:11px 14px;font-family:'DM Sans',sans-serif;font-size:0.85rem;outline:none;transition:border-color .2s;margin-bottom:10px;background:var(--surface)}
+.form-input:focus{border-color:var(--blue);background:#fff}
+textarea.form-input{resize:none;height:80px}
+.form-submit{width:100%;padding:12px;background:var(--navy);color:#fff;border:none;border-radius:10px;font-family:'Syne',sans-serif;font-weight:700;font-size:0.85rem;cursor:pointer;transition:all .25s}
+.form-submit:hover{background:#0D3A6E;transform:translateY(-1px)}
+
+/* Floating */
+.whatsapp-float{position:fixed;bottom:28px;left:28px;z-index:999;width:52px;height:52px;background:#25D366;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.4rem;box-shadow:0 6px 22px rgba(37,211,102,.4);text-decoration:none;animation:waBounce 3s ease-in-out infinite}
+@keyframes waBounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+.chat-fab{position:fixed;bottom:28px;right:28px;z-index:999;width:52px;height:52px;border-radius:50%;background:linear-gradient(135deg,var(--blue),var(--navy));border:none;cursor:pointer;font-size:1.3rem;box-shadow:0 8px 24px rgba(21,101,192,.4);transition:all .3s}
+.chat-fab:hover{transform:scale(1.08)}
+
+/* Modal */
+.modal-overlay{position:fixed;inset:0;background:rgba(10,35,66,.6);backdrop-filter:blur(4px);z-index:2000;display:none;align-items:center;justify-content:center}
+.modal-overlay.open{display:flex;animation:fadeIn .25s ease}
+.modal{background:#fff;border-radius:24px;padding:36px;max-width:480px;width:90%;position:relative;animation:modalIn .35s cubic-bezier(.34,1.56,.64,1)}
+@keyframes modalIn{from{opacity:0;transform:scale(0.9) translateY(20px)}to{opacity:1;transform:scale(1) translateY(0)}}
+.modal-close{position:absolute;top:16px;right:16px;background:var(--surface);border:none;border-radius:8px;width:32px;height:32px;cursor:pointer;font-size:1rem;display:flex;align-items:center;justify-content:center;color:var(--text-muted)}
+.modal-title{font-family:'Syne',sans-serif;font-size:1.3rem;font-weight:800;color:var(--navy);margin-bottom:6px}
+.modal-sub{color:var(--text-muted);font-size:0.85rem;margin-bottom:24px}
+
+/* Responsive */
+@media(max-width:900px){
+  .detail-layout{grid-template-columns:1fr}
+  .detail-right{order:-1}
+  .agent-card{position:static}
+  .key-details{grid-template-columns:repeat(2,1fr)}
+  .amenities-grid{grid-template-columns:repeat(2,1fr)}
+  .similar-grid{grid-template-columns:1fr 1fr}
+  .nav-links{display:none}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="timely-home.html" class="nav-logo">
+    <div class="nav-logo-icon" style="background:transparent;padding:2px">
+  <img src="images/logo/timely-logo.png" alt="Timely Home" 
+       style="width:100%;height:100%;object-fit:contain;border-radius:8px"/>
+</div>
+    <div><div style="font-size:.95rem;line-height:1">Timely Home</div><div style="font-size:.56rem;color:rgba(255,255,255,.4);letter-spacing:2px;text-transform:uppercase">&amp; Property</div></div>
+  </a>
+  <ul class="nav-links">
+    <li><a href="timely-home.html">Home</a></li>
+    <li><a href="listings.html">Properties</a></li>
+    <li><a href="list-property.html">List Property</a></li>
+    <li><a href="appointment.html">Appointments</a></li>
+    <li><a href="#">About</a></li>
+  </ul>
+  <a href="list-property.html" class="nav-cta">+ List Property</a>
+</nav>
+
+<!-- GALLERY -->
+<div class="gallery-section">
+  <div class="gallery-main" onclick="openLightbox()" style="padding:0;background:#0A2342">
+  <img src="images/properties/timely-property4.png" alt="Property Gallery"
+       style="width:100%;height:100%;object-fit:cover;position:absolute;inset:0"/>
+    <div class="gallery-badge-sale">FOR SALE</div>
+    <div class="gallery-overlay-btns">
+      <button class="gallery-btn">📷 All 12 Photos</button>
+      <button class="gallery-btn">🎬 Video Tour</button>
+      <button class="gallery-btn">🔄 360° View</button>
+    </div>
+  </div>
+  <div class="gallery-thumbs">
+    <div class="thumb active" style="background-image:url('images/properties/timely-property.png');background-size:cover;background-position:center"></div>
+    <div class="thumb">🛋️</div>
+    <div class="thumb">🍳</div>
+    <div class="thumb">🛏️</div>
+    <div class="thumb">🚿</div>
+    <div class="thumb">🏊</div>
+    <div class="thumb">🚗</div>
+    <div class="thumb">🌳</div>
+  </div>
+</div>
+
+<!-- DETAIL CONTENT -->
+<div class="detail-layout">
+
+  <!-- LEFT COLUMN -->
+  <div class="detail-left">
+    <div class="prop-headline">
+      <div class="prop-breadcrumb">
+        <a href="timely-home.html">Home</a><span class="sep">›</span>
+        <a href="listings.html">Properties</a><span class="sep">›</span>
+        <a href="listings.html">For Sale</a><span class="sep">›</span>
+        <span>GRA Phase 3 Duplex</span>
+      </div>
+      <h1 class="prop-title">Luxury 5-Bedroom Detached Duplex with Swimming Pool</h1>
+      <div class="prop-meta-row">
+        <div class="prop-location-full">
+          <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          14 Igbo-Etche Close, GRA Phase 3, Port Harcourt
+        </div>
+        <div class="verified-badge">✓ Verified Property</div>
+        <div class="prop-id">THP-2024-0387</div>
+      </div>
+    </div>
+
+    <!-- Key Details -->
+    <div class="key-details">
+      <div class="kd-item"><div class="kd-icon">🛏️</div><div class="kd-val">5</div><div class="kd-label">Bedrooms</div></div>
+      <div class="kd-item"><div class="kd-icon">🚿</div><div class="kd-val">4</div><div class="kd-label">Bathrooms</div></div>
+      <div class="kd-item"><div class="kd-icon">📐</div><div class="kd-val">420m²</div><div class="kd-label">Floor Area</div></div>
+      <div class="kd-item"><div class="kd-icon">🌍</div><div class="kd-val">650m²</div><div class="kd-label">Land Size</div></div>
+    </div>
+
+    <!-- Tabs -->
+    <div class="detail-tabs">
+      <button class="dtab active" onclick="switchTab('overview',this)">Overview</button>
+      <button class="dtab" onclick="switchTab('amenities',this)">Amenities</button>
+      <button class="dtab" onclick="switchTab('location',this)">Location</button>
+      <button class="dtab" onclick="switchTab('similar',this)">Similar</button>
+    </div>
+
+    <!-- OVERVIEW TAB -->
+    <div class="tab-content active" id="tab-overview">
+      <p class="description" id="descText">
+        This <strong>magnificent 5-bedroom luxury duplex</strong> sits in the prestigious GRA Phase 3, Port Harcourt's most sought-after residential neighbourhood. Built in 2021, this fully detached home combines contemporary architecture with the finest finishes.
+        <br/><br/>
+        The ground floor features an expansive open-plan living and dining area, a fully equipped European kitchen with granite countertops, a guest bedroom with en-suite, and a large covered veranda overlooking the swimming pool. The first floor hosts the master suite with walk-in wardrobe and luxury bathroom, three additional bedrooms, and a family lounge.
+        <br/><br/>
+        <span id="extraDesc" style="display:none">The compound is fully secured with electric perimeter fencing, CCTV cameras, and a security post. A 45KVA generator provides 24-hour power. The property sits on a 650sqm plot with beautifully landscaped gardens, a 7m × 4m swimming pool, and double covered parking for 3 cars. All documents are intact — C of O is available. Title: Deed of Assignment + Governor's Consent. This property represents exceptional value in a rapidly appreciating area of Port Harcourt.</span>
+      </p>
+      <button class="read-more-btn" id="readMoreBtn" onclick="toggleDesc()">Read more →</button>
+
+      <div style="margin-top:28px;background:var(--surface);border-radius:16px;padding:20px;border:1px solid var(--border)">
+        <div style="font-family:'Syne',sans-serif;font-weight:700;font-size:0.9rem;color:var(--navy);margin-bottom:16px">📋 Property Details</div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+          <div style="display:flex;justify-content:space-between;padding:10px 14px;background:#fff;border-radius:9px;border:1px solid var(--border)">
+            <span style="font-size:.82rem;color:var(--text-muted)">Property Type</span>
+            <span style="font-size:.82rem;font-weight:600;color:var(--text)">Detached Duplex</span>
+          </div>
+          <div style="display:flex;justify-content:space-between;padding:10px 14px;background:#fff;border-radius:9px;border:1px solid var(--border)">
+            <span style="font-size:.82rem;color:var(--text-muted)">Status</span>
+            <span style="font-size:.82rem;font-weight:600;color:#2E7D32">Available</span>
+          </div>
+          <div style="display:flex;justify-content:space-between;padding:10px 14px;background:#fff;border-radius:9px;border:1px solid var(--border)">
+            <span style="font-size:.82rem;color:var(--text-muted)">Year Built</span>
+            <span style="font-size:.82rem;font-weight:600;color:var(--text)">2021</span>
+          </div>
+          <div style="display:flex;justify-content:space-between;padding:10px 14px;background:#fff;border-radius:9px;border:1px solid var(--border)">
+            <span style="font-size:.82rem;color:var(--text-muted)">Title Document</span>
+            <span style="font-size:.82rem;font-weight:600;color:var(--blue)">C of O</span>
+          </div>
+          <div style="display:flex;justify-content:space-between;padding:10px 14px;background:#fff;border-radius:9px;border:1px solid var(--border)">
+            <span style="font-size:.82rem;color:var(--text-muted)">Parking</span>
+            <span style="font-size:.82rem;font-weight:600;color:var(--text)">3 Cars (Covered)</span>
+          </div>
+          <div style="display:flex;justify-content:space-between;padding:10px 14px;background:#fff;border-radius:9px;border:1px solid var(--border)">
+            <span style="font-size:.82rem;color:var(--text-muted)">Generator</span>
+            <span style="font-size:.82rem;font-weight:600;color:var(--text)">45KVA</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- AMENITIES TAB -->
+    <div class="tab-content" id="tab-amenities">
+      <div class="amenities-grid">
+        <div class="amenity-item"><span class="amenity-icon">🏊</span> Swimming Pool</div>
+        <div class="amenity-item"><span class="amenity-icon">⚡</span> 24hr Power (45KVA)</div>
+        <div class="amenity-item"><span class="amenity-icon">💧</span> Borehole Water</div>
+        <div class="amenity-item"><span class="amenity-icon">📡</span> DSTV / Cable Ready</div>
+        <div class="amenity-item"><span class="amenity-icon">🔒</span> CCTV Security</div>
+        <div class="amenity-item"><span class="amenity-icon">🚗</span> 3 Car Parking</div>
+        <div class="amenity-item"><span class="amenity-icon">🍳</span> Modern Kitchen</div>
+        <div class="amenity-item"><span class="amenity-icon">🌳</span> Landscaped Garden</div>
+        <div class="amenity-item"><span class="amenity-icon">🛡️</span> Electric Fence</div>
+        <div class="amenity-item"><span class="amenity-icon">🏠</span> Security Post</div>
+        <div class="amenity-item"><span class="amenity-icon">🧺</span> Laundry Room</div>
+        <div class="amenity-item"><span class="amenity-icon">🏋️</span> Gym Room</div>
+      </div>
+    </div>
+
+    <!-- LOCATION TAB -->
+    <div class="tab-content" id="tab-location">
+      <div class="neighbourhood-map">
+        <span style="position:relative;z-index:1;font-size:5rem">🗺️</span>
+        <div style="position:absolute;bottom:16px;left:50%;transform:translateX(-50%);background:rgba(255,255,255,0.9);border-radius:10px;padding:8px 20px;font-family:'Syne',sans-serif;font-size:.82rem;font-weight:700;color:var(--navy);white-space:nowrap">📍 GRA Phase 3, Port Harcourt</div>
+      </div>
+      <div class="nb-grid">
+        <div class="nb-item"><div class="nb-name">🏥 BMO Hospital</div><div class="nb-dist">0.4 km away</div></div>
+        <div class="nb-item"><div class="nb-name">🏫 GRA School</div><div class="nb-dist">0.7 km away</div></div>
+        <div class="nb-item"><div class="nb-name">🛒 Shoprite PH</div><div class="nb-dist">1.2 km away</div></div>
+        <div class="nb-item"><div class="nb-name">✈️ PH Airport</div><div class="nb-dist">18 km away</div></div>
+        <div class="nb-item"><div class="nb-name">🏦 GTBank GRA</div><div class="nb-dist">0.9 km away</div></div>
+        <div class="nb-item"><div class="nb-name">⛽ NNPC Station</div><div class="nb-dist">0.5 km away</div></div>
+      </div>
+    </div>
+
+    <!-- SIMILAR TAB -->
+    <div class="tab-content" id="tab-similar">
+      <div class="similar-grid">
+        <div class="sim-card">
+          <div class="sim-img">🏘️</div>
+          <div class="sim-body">
+            <div class="sim-price">₦58,000,000</div>
+            <div class="sim-title">4-Bed Duplex · GRA Phase 2</div>
+          </div>
+        </div>
+        <div class="sim-card">
+          <div class="sim-img" style="background:linear-gradient(135deg,#0D4F8C,#1976D2)">🏡</div>
+          <div class="sim-body">
+            <div class="sim-price">₦72,000,000</div>
+            <div class="sim-title">6-Bed Mansion · Old GRA</div>
+          </div>
+        </div>
+        <div class="sim-card">
+          <div class="sim-img" style="background:linear-gradient(135deg,#1B5E20,#2E7D32)">🌳</div>
+          <div class="sim-body">
+            <div class="sim-price">₦45,000,000</div>
+            <div class="sim-title">4-Bed Semi · Elekahia</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- RIGHT COLUMN — Agent Card -->
+  <div class="detail-right">
+    <div class="agent-card">
+      <div class="agent-card-header">
+        <div class="price-display">₦65,000,000 <span>Asking Price · Negotiable</span></div>
+        <div class="price-neg">🔖 Price Negotiable</div>
+      </div>
+      <div class="agent-card-body">
+        <div class="agent-info">
+          <div class="agent-avatar">👨‍💼</div>
+          <div>
+            <div class="agent-name">Emeka Okafor</div>
+            <div class="agent-role">Senior Property Agent · Timely Home</div>
+            <div class="agent-rating">★★★★★ 4.9 (87 reviews)</div>
+          </div>
+        </div>
+        <div class="action-btns">
+          <button class="btn-primary" onclick="openBooking()">📅 Book an Inspection</button>
+          <button class="btn-secondary" onclick="openAIChat()">🤖 Chat with Timely AI</button>
+          <button class="btn-whatsapp" onclick="window.open('https://wa.me/2348030000000')">💬 WhatsApp Agent</button>
+        </div>
+        <div class="quick-stats">
+          <div class="qs-item"><div class="qs-val">247</div><div class="qs-label">Views This Week</div></div>
+          <div class="qs-item"><div class="qs-val">12</div><div class="qs-label">Enquiries</div></div>
+          <div class="qs-item"><div class="qs-val">8 days</div><div class="qs-label">Days Listed</div></div>
+          <div class="qs-item"><div class="qs-val">🔥 Hot</div><div class="qs-label">Demand Level</div></div>
+        </div>
+        <div class="enquiry-form">
+          <div class="form-title">Send a Quick Enquiry</div>
+          <input type="text" class="form-input" placeholder="Your Full Name"/>
+          <input type="tel" class="form-input" placeholder="Your Phone Number (+234)"/>
+          <textarea class="form-input" placeholder="I'm interested in this property and would like to…"></textarea>
+          <button class="form-submit" onclick="submitEnquiry()">Send Enquiry →</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- BOOKING MODAL -->
+<div class="modal-overlay" id="bookingModal">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal('bookingModal')">✕</button>
+    <div class="modal-title">📅 Book an Inspection</div>
+    <div class="modal-sub">Schedule a visit to this property. We'll confirm within 30 minutes.</div>
+    <input type="text" class="form-input" placeholder="Your Name" style="width:100%;margin-bottom:10px"/>
+    <input type="tel" class="form-input" placeholder="+234 Phone Number" style="width:100%;margin-bottom:10px"/>
+    <input type="email" class="form-input" placeholder="Email Address" style="width:100%;margin-bottom:10px"/>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px">
+      <input type="date" class="form-input" style="width:100%"/>
+      <select class="form-input" style="width:100%;cursor:pointer">
+        <option>Morning (9–12AM)</option>
+        <option>Afternoon (12–3PM)</option>
+        <option>Late Afternoon (3–6PM)</option>
+      </select>
+    </div>
+    <textarea class="form-input" placeholder="Any special requests or questions?" style="width:100%;height:70px;margin-bottom:16px"></textarea>
+    <button class="btn-primary" style="width:100%" onclick="confirmBooking()">✓ Confirm Inspection Booking</button>
+  </div>
+</div>
+
+<!-- SUCCESS MODAL -->
+<div class="modal-overlay" id="successModal">
+  <div class="modal" style="text-align:center">
+    <div style="font-size:3.5rem;margin-bottom:16px">🎉</div>
+    <div class="modal-title">Booking Confirmed!</div>
+    <div class="modal-sub">Your inspection has been scheduled. Check your phone for SMS + WhatsApp confirmation from Timely Home.</div>
+    <div style="background:var(--surface);border-radius:12px;padding:16px;margin:16px 0;text-align:left;border:1px solid var(--border)">
+      <div style="font-size:.8rem;color:var(--text-muted);margin-bottom:6px">Booking Reference</div>
+      <div style="font-family:'DM Mono',monospace;font-size:.9rem;font-weight:500;color:var(--navy)">THP-BKG-2024-8847</div>
+    </div>
+    <button class="btn-primary" style="width:100%" onclick="closeModal('successModal')">Done</button>
+  </div>
+</div>
+
+<a href="https://wa.me/2348030000000" class="whatsapp-float" target="_blank">💬</a>
+<button class="chat-fab">🤖</button>
+
+<script>
+function switchTab(id,btn){
+  document.querySelectorAll('.tab-content').forEach(t=>t.classList.remove('active'));
+  document.querySelectorAll('.dtab').forEach(b=>b.classList.remove('active'));
+  document.getElementById('tab-'+id).classList.add('active');
+  btn.classList.add('active');
+}
+function toggleDesc(){
+  const extra=document.getElementById('extraDesc');
+  const btn=document.getElementById('readMoreBtn');
+  const show=extra.style.display==='none';
+  extra.style.display=show?'inline':'none';
+  btn.textContent=show?'← Read less':'Read more →';
+}
+function openBooking(){document.getElementById('bookingModal').classList.add('open')}
+function openAIChat(){window.location='timely-home.html'}
+function closeModal(id){document.getElementById(id).classList.remove('open')}
+function confirmBooking(){closeModal('bookingModal');document.getElementById('successModal').classList.add('open')}
+function submitEnquiry(){const btn=event.target;btn.textContent='✓ Enquiry Sent!';btn.style.background='#2E7D32';setTimeout(()=>{btn.textContent='Send Enquiry →';btn.style.background=''},3000)}
+function openLightbox(){/* Lightbox logic */}
+// Thumb active
+document.querySelectorAll('.thumb').forEach(t=>{t.addEventListener('click',function(){document.querySelectorAll('.thumb').forEach(x=>x.classList.remove('active'));this.classList.add('active')})});
+// Modal close on overlay click
+document.querySelectorAll('.modal-overlay').forEach(m=>{m.addEventListener('click',function(e){if(e.target===this)this.classList.remove('open')})});
+</script>
+</body>
+</html>
